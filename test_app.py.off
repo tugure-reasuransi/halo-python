@@ -34,13 +34,13 @@ class AppTest(unittest.TestCase):
     def test_root_returns_greeting(self):
         status, body = self.get("/")
         self.assertEqual(status, 200)
-        self.assertEqual(body, "Hello from Autore sandbox")
+        self.assertEqual(body, "Hello from alif")
 
     def test_root_menyertakan_app_version(self):
         with mock.patch.dict(os.environ, {"APP_VERSION": "autore-dummy-production-36"}):
             status, body = self.get("/")
         self.assertEqual(status, 200)
-        self.assertEqual(body, "Hello from Autore sandbox (autore-dummy-production-36)")
+        self.assertEqual(body, "Hello from alif (autore-dummy-production-36)")
 
     def test_unknown_path_returns_404(self):
         with self.assertRaises(urllib.error.HTTPError) as ctx:
